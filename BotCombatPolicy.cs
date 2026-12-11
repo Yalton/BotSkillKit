@@ -8,6 +8,9 @@ namespace BotSkillKit;
 /// </summary>
 public sealed class BotCombatPolicy
 {
+    /// <summary>Creates the model. The first kit object in a process prints the liveness marker.</summary>
+    public BotCombatPolicy() => KitLive.Announce();
+
     // Grenade gating. The minimum is the SELF-DAMAGE GUARD: Frag's blast Radius is 300px, so a bot
     // throwing closer than that splashes itself. Same class of bug as the ranged enemy that shot
     // itself to death (PR #47) — a combat actor that ignores its own blast is not a corner case here.

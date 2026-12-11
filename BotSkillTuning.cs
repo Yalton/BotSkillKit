@@ -38,6 +38,7 @@ public readonly struct BotSkillTuning
         Grenade = Clamp01(grenade);
         Positioning = Clamp01(positioning);
         Awareness = Clamp01(awareness);
+        KitLive.Announce();
     }
 
     /// <summary>Today's behaviour — every axis maxed. The default for any bot with no profile.</summary>

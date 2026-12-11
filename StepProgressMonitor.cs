@@ -31,6 +31,9 @@ public enum StallVerdict
 /// </summary>
 public sealed class StepProgressMonitor
 {
+    /// <summary>Creates the model. The first kit object in a process prints the liveness marker.</summary>
+    public StepProgressMonitor() => KitLive.Announce();
+
     /// <summary>Seconds of no headway before the cheap escape (a hop).</summary>
     public float NudgeAfterSec { get; set; } = 0.6f;
 

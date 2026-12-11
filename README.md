@@ -16,26 +16,49 @@ single `using` statement.**
 | `BurstGate.cs` | Trigger discipline: the on/off duty cycle a nervous bot fires in. |
 | `BotCombatPolicy.cs` | Grenade, parry, dodge, acquisition and projectile-evasion decisions. |
 | `StepProgressMonitor.cs` | Detects a bot that is pathing but not actually getting anywhere. |
+| `KitLive.cs` | Prints the `[BotSkillKit] live` marker once per process. |
 
-No `Log.cs`: nothing here logs.
+No `Log.cs`: the only output is the one-time liveness marker.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/BotSkillKit.git addons/BotSkillKit
+git submodule add git@repo.billbert.co:artifactory/BotSkillKit.git addons/BotSkillKit
 ```
 
-Or copy the folder into `res://addons/BotSkillKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+Submodule only: do not copy or edit the kit's files. If you already committed the
+folder inline, `git rm -r --cached addons/BotSkillKit` first; `git submodule add`
+refuses a path that is already in the index.
 
-If you already committed the folder inline, `git rm -r --cached addons/BotSkillKit`
-first; `git submodule add` refuses a path that is already in the index.
+## Wiring
+
+No autoload and no setup step. Give each bot a `BotSkillTuning` and the models it
+drives, and tick them from the bot's frame loop:
+
+```csharp
+using Godot;
+using BotSkillKit;
+
+public partial class Bot : Node
+{
+    private readonly BotSkillTuning _tuning = new(aim: 0.4f, parry: 0.5f, dodge: 0.5f,
+                                                  grenade: 0.3f, positioning: 0.6f, awareness: 0.5f);
+    private readonly AimDriftModel _drift = new();   // first kit object prints "[BotSkillKit] live"
+    private readonly BurstGate _burst = new();
+    private readonly RandomNumberGenerator _rng = new();
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float aimOffsetDeg = _drift.Tick(delta, _tuning.AimDriftDeg, _tuning.AimDriftRetargetSec, _rng.Randf());
+        bool holdTrigger = _burst.Tick(delta, _tuning.BurstOnSec, _tuning.BurstOffSec);
+        if (holdTrigger) GD.Print($"firing, aim off by {aimOffsetDeg:0.0} degrees");
+    }
+}
+```
+
+Running the game prints `[BotSkillKit] live` once, when the first kit object is
+created. The kit has no Godot dependency, so it writes the marker with
+`System.Console.WriteLine`, which lands on the same stdout as `GD.Print`.
 
 ## The idea
 

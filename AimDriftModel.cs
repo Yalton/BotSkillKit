@@ -11,6 +11,9 @@ namespace BotSkillKit;
 /// </summary>
 public sealed class AimDriftModel
 {
+    /// <summary>Creates the model. The first kit object in a process prints the liveness marker.</summary>
+    public AimDriftModel() => KitLive.Announce();
+
     private float _currentDeg;
     private float _targetDeg;
     private float _timer;

@@ -1,0 +1,22 @@
+name: BotSkillKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Tunable AI opponent skill: six axes driving aim drift, trigger bursts, dodges and stalls."
+replaces:
+  - "difficulty levels for AI bots or enemies"
+  - "making bot aim imperfect or shaky"
+  - "bot trigger discipline and burst firing"
+  - "bot grenade, parry and dodge decisions"
+  - "detecting a bot stuck while pathing"
+install: "git submodule add git@repo.billbert.co:artifactory/BotSkillKit.git addons/BotSkillKit"
+setup: []
+entry:
+  - "BotSkillTuning"
+  - "AimDriftModel.Tick"
+  - "BurstGate.Tick"
+  - "BotCombatPolicy"
+  - "StepProgressMonitor.Tick"
+liveness: "[BotSkillKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../BotSkillKit.demo -- --smoke"

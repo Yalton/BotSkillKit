@@ -7,6 +7,9 @@ namespace BotSkillKit;
 /// </summary>
 public sealed class BurstGate
 {
+    /// <summary>Creates the model. The first kit object in a process prints the liveness marker.</summary>
+    public BurstGate() => KitLive.Announce();
+
     private bool _firing = true;
     private float _timer;
 
